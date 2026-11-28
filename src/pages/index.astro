@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config/site';
+import { formatIsoDate, getNotes, getProjects } from '../lib/content';
+
+const [projects, notes] = await Promise.all([getProjects(), getNotes()]);
+const projectById = new Map(projects.map((project) => [project.id, project]));
+---
+
+<BaseLayout showHomeLink={false}>
+  <section class="mb-16">
+    <h1 class="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+      {SITE.name}
+    </h1>
+    <p class="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+      {SITE.bio}
+    </p>
+    <nav aria-label="Social links" class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      {
+        SITE.links.map((link) => (
+          <a
+            href={link.href}
+            target={link.href.startsWith('http') ? '_blank' : undefined}
+            rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
+            class="text-zinc-600 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-900 hover:decoration-zinc-900 dark:text-zinc-400 dark:decoration-zinc-700 dark:hover:text-zinc-100 dark:hover:decoration-zinc-100"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+  </section>
+
+  <section aria-labelledby="projects-heading" class="mb-16">
+    <h2
+      id="projects-heading"
+      class="mb-5 text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+    >
+      Projects
+    </h2>
+    <ul class="space-y-6">
+      {
+        projects.map((project) => (
+          <li>
+            <a href={`/projects/${project.id}`} class="group block">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="font-medium text-zinc-900 underline-offset-4 group-hover:underline dark:text-zinc-100">
+                  {project.data.title}
+                </span>
+                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                  {project.data.year} &middot; {project.data.status}
+                </span>
+              </div>
+              <p class="mt-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {project.data.summary}
+              </p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section aria-labelledby="notes-heading">
+    <h2
+      id="notes-heading"
+      class="mb-5 text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+    >
+      Notes
+    </h2>
+    <ul class="space-y-3.5">
+      {
+        notes.map((note) => {
+          const linkedProject = note.data.project
+            ? projectById.get(note.data.project.id)
+            : undefined;
+
+          return (
+            <li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+              <time
+                datetime={note.data.publishedAt.toISOString()}
+                class="shrink-0 font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400"
+              >
+                {formatIsoDate(note.data.publishedAt)}
+              </time>
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                <a
+                  href={`/notes/${note.id}`}
+                  class="text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+                >
+                  {note.data.title}
+                </a>
+                {linkedProject && (
+                  <span class="text-xs text-zinc-500 dark:text-zinc-400">
+                    {linkedProject.data.title}
+                  </span>
+                )}
+                {note.data.draft && (
+                  <span class="rounded border border-zinc-300 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 uppercase dark:border-zinc-700 dark:text-zinc-400">
+                    draft
+                  </span>
+                )}
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</BaseLayout>

@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  formatIsoDate,
+  getNotesForProject,
+  getProjects,
+  type ProjectEntry,
+} from '../../lib/content';
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: ProjectEntry;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+const linkedNotes = await getNotesForProject(project.id);
+const screenshots = project.data.screenshots ?? [];
+---
+
+<BaseLayout title={project.data.title} description={project.data.summary}>
+  <article>
+    <header class="mb-10">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h1 class="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+          {project.data.title}
+        </h1>
+        <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">
+          {project.data.year} &middot; {project.data.status}
+        </span>
+      </div>
+
+      <p class="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+        {project.data.summary}
+      </p>
+
+      {
+        project.data.stack.length > 0 && (
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {project.data.stack.map((item) => (
+              <li class="rounded border border-zinc-200 px-2 py-0.5 font-mono text-xs text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
+                {item}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        (project.data.liveUrl || project.data.repoUrl) && (
+          <div class="mt-5 flex flex-wrap gap-5 text-sm">
+            {project.data.liveUrl && (
+              <a
+                href={project.data.liveUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="text-zinc-700 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-900 hover:decoration-zinc-900 dark:text-zinc-300 dark:decoration-zinc-700 dark:hover:text-zinc-100 dark:hover:decoration-zinc-100"
+              >
+                Live &nearr;
+              </a>
+            )}
+            {project.data.repoUrl && (
+              <a
+                href={project.data.repoUrl}
+                target="_blank"
+                rel="noreferrer"
+                class="text-zinc-700 underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-900 hover:decoration-zinc-900 dark:text-zinc-300 dark:decoration-zinc-700 dark:hover:text-zinc-100 dark:hover:decoration-zinc-100"
+              >
+                Source &nearr;
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    {
+      screenshots.length > 0 && (
+        <section aria-labelledby="screenshots-heading" class="mb-12">
+          <h2
+            id="screenshots-heading"
+            class="mb-4 text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+          >
+            Screenshots
+          </h2>
+          <div class="space-y-6">
+            {screenshots.map((shot) => (
+              <figure>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  class="w-full rounded-md border border-zinc-200 dark:border-zinc-800"
+                />
+                {shot.caption && (
+                  <figcaption class="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+                    {shot.caption}
+                  </figcaption>
+                )}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <div class="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-semibold prose-a:underline-offset-4">
+      <Content />
+    </div>
+
+    {
+      linkedNotes.length > 0 && (
+        <section
+          aria-labelledby="project-notes-heading"
+          class="mt-14 border-t border-zinc-200 pt-8 dark:border-zinc-800"
+        >
+          <h2
+            id="project-notes-heading"
+            class="mb-4 text-xs font-medium tracking-wider text-zinc-500 uppercase dark:text-zinc-400"
+          >
+            Notes
+          </h2>
+          <ol class="space-y-3">
+            {linkedNotes.map((note) => (
+              <li class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+                <time
+                  datetime={note.data.publishedAt.toISOString()}
+                  class="shrink-0 font-mono text-xs tabular-nums text-zinc-500 dark:text-zinc-400"
+                >
+                  {formatIsoDate(note.data.publishedAt)}
+                </time>
+                <div class="flex flex-wrap items-baseline gap-2">
+                  <a
+                    href={`/notes/${note.id}`}
+                    class="text-sm font-medium text-zinc-900 underline-offset-4 hover:underline dark:text-zinc-100"
+                  >
+                    {note.data.title}
+                  </a>
+                  {note.data.draft && (
+                    <span class="rounded border border-zinc-300 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 uppercase dark:border-zinc-700 dark:text-zinc-400">
+                      draft
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
