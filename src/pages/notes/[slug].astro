@@ -2,8 +2,9 @@
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
-  formatReadableDate,
+  formatIsoDate,
   getNotes,
+  getNotesForProject,
   type NoteEntry,
 } from '../../lib/content';
 
@@ -24,6 +25,16 @@ const { Content } = await render(note);
 const linkedProject = note.data.project
   ? await getEntry(note.data.project)
   : undefined;
+
+const seriesNotes = linkedProject
+  ? await getNotesForProject(linkedProject.id)
+  : (await getNotes()).reverse();
+const currentIndex = seriesNotes.findIndex((entry) => entry.id === note.id);
+const prevNote = currentIndex > 0 ? seriesNotes[currentIndex - 1] : undefined;
+const nextNote =
+  currentIndex >= 0 && currentIndex < seriesNotes.length - 1
+    ? seriesNotes[currentIndex + 1]
+    : undefined;
 ---
 
 <BaseLayout
@@ -32,66 +43,132 @@ const linkedProject = note.data.project
   type="article"
   publishedAt={note.data.publishedAt}
 >
-  <article>
-    <header class="mb-10">
-      <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+  <article class="w-full">
+    <div class="mb-6">
+      <a
+        href="/#notes-heading"
+        class="inline-flex min-h-11 items-center gap-1.5 font-mono text-xs text-ink-subtle transition-colors hover:text-accent sm:min-h-0"
+      >
+        <span aria-hidden="true">&larr;</span>
+        <span>Notes</span>
+      </a>
+    </div>
+
+    <header class="mb-12 border-b border-border pb-8">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-subtle">
         <time
           datetime={note.data.publishedAt.toISOString()}
-          class="font-mono tabular-nums"
+          class="font-mono tabular-nums tracking-[0.01em]"
         >
-          {formatReadableDate(note.data.publishedAt)}
+          {formatIsoDate(note.data.publishedAt)}
         </time>
         {
           linkedProject && (
-            <>
-              <span>&middot;</span>
-              <a
-                href={`/projects/${linkedProject.id}`}
-                class="underline decoration-zinc-300 underline-offset-4 transition-colors hover:text-zinc-900 hover:decoration-zinc-900 dark:decoration-zinc-700 dark:hover:text-zinc-100 dark:hover:decoration-zinc-100"
-              >
-                {linkedProject.data.title}
-              </a>
-            </>
+            <a
+              href={`/projects/${linkedProject.id}`}
+              class="relative inline-flex items-center gap-1 rounded border border-accent/35 bg-accent-soft/60 px-2 py-0.5 font-mono text-xs text-accent transition-colors before:absolute before:-inset-x-1 before:-inset-y-2.5 before:content-[''] hover:border-accent hover:bg-accent-soft sm:before:hidden"
+            >
+              <span>{linkedProject.data.title}</span>
+              <span aria-hidden="true" class="text-[10px] text-accent">
+                &nearr;
+              </span>
+            </a>
+          )
+        }
+        {
+          seriesNotes.length > 1 && currentIndex >= 0 && (
+            <span class="font-mono text-xs tabular-nums text-ink-subtle">
+              Note {currentIndex + 1} of {seriesNotes.length}
+            </span>
           )
         }
         {
           note.data.draft && (
-            <span class="rounded border border-zinc-300 px-1.5 py-0.5 font-mono text-[10px] uppercase dark:border-zinc-700">
+            <span class="rounded border border-accent/40 bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] tracking-[0.04em] text-accent uppercase">
               draft
             </span>
           )
         }
       </div>
 
-      <h1 class="mt-3 text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+      <h1
+        class="mt-4 font-display text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[1.06] font-normal tracking-[-0.03em] text-ink"
+      >
         {note.data.title}
       </h1>
 
       {
         note.data.summary && (
-          <p class="mt-3 text-base leading-relaxed text-zinc-600 dark:text-zinc-400">
+          <p class="mt-4 text-[1.0625rem] leading-[1.65] text-ink-muted dark:leading-[1.7]">
             {note.data.summary}
           </p>
         )
       }
     </header>
 
-    <div class="prose prose-zinc dark:prose-invert max-w-none prose-headings:font-semibold prose-a:underline-offset-4">
+    <div
+      class="prose w-full max-w-none prose-a:underline-offset-4"
+    >
       <Content />
     </div>
 
     {
-      linkedProject && (
-        <div class="mt-14 border-t border-zinc-200 pt-6 text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-400">
-          Part of{' '}
-          <a
-            href={`/projects/${linkedProject.id}`}
-            class="font-medium text-zinc-900 underline decoration-zinc-300 underline-offset-4 hover:decoration-zinc-900 dark:text-zinc-100 dark:decoration-zinc-700 dark:hover:decoration-zinc-100"
-          >
-            {linkedProject.data.title}
-          </a>
-          .
-        </div>
+      (linkedProject || prevNote || nextNote) && (
+        <footer class="mt-16 border-t border-border pt-8">
+          {linkedProject && (
+            <p class="text-sm text-ink-muted">
+              Part of{' '}
+              <a
+                href={`/projects/${linkedProject.id}`}
+                class="inline-flex min-h-11 items-center font-medium text-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:text-accent hover:decoration-accent sm:min-h-0"
+              >
+                {linkedProject.data.title}
+              </a>
+              .
+            </p>
+          )}
+
+          {(prevNote || nextNote) && (
+            <nav
+              aria-label="Adjacent notes"
+              class:list={[
+                'grid grid-cols-1 gap-4 sm:grid-cols-2',
+                linkedProject && 'mt-6',
+              ]}
+            >
+              <div>
+                {prevNote && (
+                  <a
+                    href={`/notes/${prevNote.id}`}
+                    class="group flex min-h-11 flex-col gap-1 rounded-lg border border-border p-4 transition-colors hover:border-accent/60 hover:bg-surface/40"
+                  >
+                    <span class="font-mono text-xs text-ink-subtle">
+                      &larr; Previous note
+                    </span>
+                    <span class="text-sm font-medium text-ink transition-colors group-hover:text-accent group-hover:underline">
+                      {prevNote.data.title}
+                    </span>
+                  </a>
+                )}
+              </div>
+              <div>
+                {nextNote && (
+                  <a
+                    href={`/notes/${nextNote.id}`}
+                    class="group flex min-h-11 flex-col gap-1 rounded-lg border border-border p-4 text-left transition-colors hover:border-accent/60 hover:bg-surface/40 sm:text-right"
+                  >
+                    <span class="font-mono text-xs text-ink-subtle">
+                      Next note &rarr;
+                    </span>
+                    <span class="text-sm font-medium text-ink transition-colors group-hover:text-accent group-hover:underline">
+                      {nextNote.data.title}
+                    </span>
+                  </a>
+                )}
+              </div>
+            </nav>
+          )}
+        </footer>
       )
     }
   </article>
