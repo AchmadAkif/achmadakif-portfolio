@@ -2,9 +2,161 @@
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/newsreader-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: italic;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/fonts/newsreader-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-500-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme inline {
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-prose-ink: var(--prose-ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-header-bg: var(--header-bg);
+  --color-footer-bg: var(--footer-bg);
+  --color-footer-ink: var(--footer-ink);
+  --color-footer-ink-muted: var(--footer-ink-muted);
+  --color-footer-border: var(--footer-border);
+  --color-footer-underline: var(--footer-underline);
+  --color-footer-accent: var(--footer-accent);
+}
+
+:root {
+  --canvas: oklch(0.98 0.008 75);
+  --surface: oklch(0.948 0.011 72);
+  --ink: oklch(0.2 0.014 62);
+  --prose-ink: oklch(0.24 0.014 62);
+  --ink-muted: oklch(0.44 0.014 64);
+  --ink-subtle: oklch(0.495 0.013 66);
+  --border: oklch(0.882 0.013 72);
+  --border-strong: oklch(0.755 0.018 68);
+  --accent: oklch(0.315 0.028 60);
+  --accent-hover: oklch(0.235 0.024 58);
+  --accent-ink: oklch(0.982 0.006 75);
+  --accent-soft: oklch(0.922 0.018 70);
+  --header-bg: oklch(0.98 0.008 75 / 0.88);
+  --footer-bg: oklch(0.2 0.014 62);
+  --footer-ink: oklch(0.96 0.008 75);
+  --footer-ink-muted: oklch(0.76 0.012 72);
+  --footer-border: oklch(0.35 0.015 65);
+  --footer-underline: oklch(0.56 0.032 70);
+  --footer-accent: oklch(0.84 0.055 74);
+}
+
+html.dark {
+  --canvas: oklch(0.16 0.009 62);
+  --surface: oklch(0.21 0.011 64);
+  --ink: oklch(0.945 0.008 75);
+  --prose-ink: oklch(0.865 0.008 74);
+  --ink-muted: oklch(0.76 0.012 72);
+  --ink-subtle: oklch(0.675 0.012 70);
+  --border: oklch(0.285 0.012 64);
+  --border-strong: oklch(0.415 0.015 66);
+  --accent: oklch(0.83 0.055 74);
+  --accent-hover: oklch(0.885 0.045 76);
+  --accent-ink: oklch(0.16 0.009 62);
+  --accent-soft: oklch(0.245 0.018 66);
+  --header-bg: oklch(0.16 0.009 62 / 0.88);
+  --footer-bg: oklch(0.205 0.012 63);
+  --footer-ink: oklch(0.945 0.008 75);
+  --footer-ink-muted: oklch(0.75 0.012 72);
+  --footer-border: oklch(0.39 0.016 66);
+  --footer-underline: oklch(0.58 0.032 70);
+  --footer-accent: oklch(0.83 0.055 74);
+}
+
 @layer base {
   html {
     color-scheme: light;
+    font-feature-settings: 'kern' 1, 'liga' 1;
   }
 
   html.dark {
@@ -12,20 +164,206 @@
   }
 
   body {
-    @apply bg-white text-zinc-900 antialiased selection:bg-zinc-900 selection:text-white dark:bg-zinc-950 dark:text-zinc-100 dark:selection:bg-zinc-100 dark:selection:text-zinc-950;
+    @apply bg-canvas font-sans text-ink antialiased selection:bg-accent selection:text-accent-ink;
+    caret-color: var(--accent);
+  }
+
+  html.dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a, button, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  #footer :where(a, button, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
+    outline-color: var(--footer-accent);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }
 
 /* Dual-theme Shiki syntax highlighting */
-html.dark .astro-code,
+html.dark .astro-code {
+  color: var(--shiki-dark) !important;
+  background-color: var(--surface) !important;
+}
+
 html.dark .astro-code span {
   color: var(--shiki-dark) !important;
-  background-color: var(--shiki-dark-bg) !important;
+  background-color: transparent !important;
   font-style: var(--shiki-dark-font-style) !important;
   font-weight: var(--shiki-dark-font-weight) !important;
   text-decoration: var(--shiki-dark-text-decoration) !important;
 }
 
+.prose {
+  font-size: 1.03125rem;
+  line-height: 1.78;
+  --tw-prose-body: var(--prose-ink);
+  --tw-prose-headings: var(--ink);
+  --tw-prose-bold: var(--ink);
+  --tw-prose-links: var(--accent);
+  --tw-prose-counters: var(--ink-subtle);
+  --tw-prose-bullets: var(--border-strong);
+  --tw-prose-hr: var(--border);
+  --tw-prose-quotes: var(--ink);
+  --tw-prose-quote-borders: var(--accent);
+  --tw-prose-captions: var(--ink-subtle);
+  --tw-prose-code: var(--prose-ink);
+  --tw-prose-invert-body: var(--prose-ink);
+  --tw-prose-invert-headings: var(--ink);
+  --tw-prose-invert-bold: var(--ink);
+  --tw-prose-invert-links: var(--accent);
+  --tw-prose-invert-counters: var(--ink-subtle);
+  --tw-prose-invert-bullets: var(--border-strong);
+  --tw-prose-invert-hr: var(--border);
+  --tw-prose-invert-quotes: var(--ink);
+  --tw-prose-invert-quote-borders: var(--accent);
+  --tw-prose-invert-captions: var(--ink-subtle);
+  --tw-prose-invert-code: var(--prose-ink);
+}
+
+html.dark .prose {
+  line-height: 1.82;
+}
+
+.prose > :not(pre) {
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
 .prose pre {
-  @apply rounded-md border border-zinc-200 dark:border-zinc-800;
+  @apply rounded-md border border-border;
+  max-width: 50rem;
+  margin-inline: auto;
+  font-size: 0.84375rem;
+  line-height: 1.6;
+}
+
+.prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-decoration-color: color-mix(in oklch, var(--accent) 60%, transparent);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.prose :where(a):not(:where([class~='not-prose'], [class~='not-prose'] *)):hover {
+  color: var(--accent-hover);
+  text-decoration-color: var(--accent-hover);
+}
+
+.prose :where(h2, h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
+
+.prose :where(h2):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+}
+
+.prose :where(h3):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.prose :where(p):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 1.125rem;
+  margin-bottom: 1.125rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+}
+
+.prose :where(li):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  margin-top: 0.625rem;
+  margin-bottom: 0.625rem;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+.prose :where(code):not(:where(pre *, [class~='not-prose'], [class~='not-prose'] *))::before,
+.prose :where(code):not(:where(pre *, [class~='not-prose'], [class~='not-prose'] *))::after {
+  content: none;
+}
+
+.prose :where(code):not(:where(pre *, [class~='not-prose'], [class~='not-prose'] *)) {
+  @apply rounded border border-border bg-surface px-1.5 py-0.5 font-mono text-[0.85em] font-normal text-prose-ink;
+  overflow-wrap: anywhere;
+}
+
+.prose :where(table):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+}
+
+.prose :where(thead th):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  @apply border-b border-border-strong px-3 py-2.5 font-mono text-xs font-medium tracking-[0.04em] whitespace-nowrap text-ink-muted uppercase;
+}
+
+.prose :where(tbody td):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  @apply border-b border-border px-3 py-2.5 align-top text-ink-muted;
+}
+
+.prose :where(th[align='right'], td[align='right']):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.prose :where(thead th:first-child, tbody td:first-child):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding-left: 0;
+}
+
+.prose :where(thead th:last-child, tbody td:last-child):not(:where([class~='not-prose'], [class~='not-prose'] *)) {
+  padding-right: 0;
+}
+
+@keyframes hero-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-reveal {
+  animation: hero-settle 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
