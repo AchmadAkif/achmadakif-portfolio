@@ -13,6 +13,6 @@ export const SITE = {
   links: [
     { label: 'GitHub', href: 'https://github.com/AchmadAkif' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/achmadakif' },
-    { label: 'Email', href: 'mailto:hello@achmadakif.dev' },
+    { label: 'Email', href: 'mailto:achmadakif7@gmail.com' },
   ] satisfies SocialLink[],
 } as const;
