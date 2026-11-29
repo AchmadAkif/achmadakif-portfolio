@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="The requested page could not be found.">
+  <section class="max-w-[56ch] py-16 sm:py-24">
+    <h1
+      class="font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.08] font-normal tracking-[-0.03em] text-ink"
+    >
+      404 — Page not found
+    </h1>
+    <p class="mt-4 text-base leading-relaxed text-ink-muted">
+      This path does not exist in the notebook. You can return to the index or jump directly to
+      Projects and Notes.
+    </p>
+    <nav aria-label="Recovery links" class="mt-8 flex flex-wrap items-center gap-3">
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center rounded-md bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-colors hover:bg-accent-hover sm:min-h-10"
+      >
+        &larr; Back to index
+      </a>
+      <a
+        href="/#projects-heading"
+        class="inline-flex min-h-11 items-center rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:min-h-10"
+      >
+        Projects
+      </a>
+      <a
+        href="/#notes-heading"
+        class="inline-flex min-h-11 items-center rounded-md border border-border-strong px-4 py-2 text-sm font-medium text-ink transition-colors hover:border-accent hover:text-accent sm:min-h-10"
+      >
+        Notes
+      </a>
+    </nav>
+  </section>
+</BaseLayout>
