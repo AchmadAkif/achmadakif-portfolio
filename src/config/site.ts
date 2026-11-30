@@ -8,7 +8,7 @@ export const SITE = {
   title: 'Achmad Akif',
   description:
     'Software engineer building minimalist web tools and documenting how they are made.',
-  bio: 'Software engineer crafting fast, focused web software and writing notes on how each project is built.',
+  bio: 'Fullstack engineer based in Indonesia. I work mostly in the JavaScript ecosystem, turning complex requirements into structured, maintainable web apps-from modular UI systems to the APIs behind them.',
   url: 'https://achmadakif.dev',
   links: [
     { label: 'GitHub', href: 'https://github.com/AchmadAkif' },
