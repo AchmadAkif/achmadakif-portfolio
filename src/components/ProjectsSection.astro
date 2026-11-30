@@ -1,0 +1,76 @@
+---
+import { Image } from 'astro:assets';
+import {getNotes, getProjects} from '../lib/content'
+
+const [projects] = await Promise.all([getProjects(), getNotes()]);
+---
+<section aria-labelledby="projects-heading" class="mb-16">
+  <h2
+    id="projects-heading"
+    class="mb-6 scroll-mt-24 font-display text-[1.75rem] leading-tight font-medium tracking-[-0.02em] text-ink"
+  >
+    Projects
+  </h2>
+  <ul class="grid grid-cols-1 gap-6">
+    {
+      projects.map((project) => {
+        const preview = project.data.screenshots?.[0];
+
+        return (
+          <li>
+            <a
+              href={`/projects/${project.id}`}
+              class:list={[
+                'group grid grid-cols-1 gap-6 rounded-lg border border-border bg-transparent p-6 transition-colors hover:border-border-strong hover:bg-surface/40 sm:p-7',
+                preview && 'lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-center lg:gap-8',
+              ]}
+            >
+              <div class="flex flex-col">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="font-display text-2xl leading-snug font-medium tracking-[-0.02em] text-ink underline-offset-4 transition-colors group-hover:text-accent group-hover:underline">
+                    {project.data.title}
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums tracking-[0.01em] text-ink-subtle">
+                    {project.data.status === 'active' && (
+                      <span
+                        class="h-1.5 w-1.5 rounded-full bg-accent"
+                        aria-hidden="true"
+                      />
+                    )}
+                    {project.data.year} &middot; {project.data.status}
+                  </span>
+                </div>
+                <p class="mt-2.5 max-w-[58ch] text-[0.9375rem] leading-[1.65] text-ink-muted dark:leading-[1.7]">
+                  {project.data.summary}
+                </p>
+                {project.data.stack.length > 0 && (
+                  <ul
+                    aria-label={`${project.data.title} stack`}
+                    class="mt-5 flex flex-wrap gap-1.5"
+                  >
+                    {project.data.stack.map((item) => (
+                      <li class="rounded border border-border bg-surface/60 px-2 py-0.5 font-mono text-[11px] text-ink-muted">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              {preview && (
+                <div class="overflow-hidden rounded-md border border-border bg-surface">
+                  <Image
+                    src={preview.src}
+                    alt={preview.alt}
+                    widths={[480, 720]}
+                    sizes="(min-width: 1024px) 352px, 100vw"
+                    class="aspect-16/10 w-full object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.015] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  />
+                </div>
+              )}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

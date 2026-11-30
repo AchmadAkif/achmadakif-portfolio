@@ -1,0 +1,46 @@
+---
+import ThemeToggle from "./ThemeToggle.astro";
+import { SITE } from '../config/site';
+---
+<header
+  class="sticky top-0 z-30 w-full border-b border-border bg-header-bg backdrop-blur-sm"
+>
+  <div
+    class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-6 py-2.5 sm:px-10 sm:py-4"
+  >
+    <a
+      href="/"
+      class="inline-flex min-h-11 items-center font-display text-base font-medium tracking-[-0.015em] text-ink transition-colors hover:text-accent sm:min-h-0"
+    >
+      {SITE.name}
+    </a>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <nav aria-label="Primary" class="flex items-center gap-1 text-sm sm:gap-5">
+        <a
+          href="/#projects-heading"
+          class:list={[
+            'inline-flex min-h-11 items-center px-2 transition-colors hover:text-accent sm:min-h-0 sm:px-0',
+            Astro.url.pathname.startsWith('/projects')
+              ? 'font-medium text-accent'
+              : 'text-ink-muted',
+          ]}
+        >
+          Projects
+        </a>
+        <a
+          href="/#notes-heading"
+          class:list={[
+            'inline-flex min-h-11 items-center px-2 transition-colors hover:text-accent sm:min-h-0 sm:px-0',
+            Astro.url.pathname.startsWith('/notes')
+              ? 'font-medium text-accent'
+              : 'text-ink-muted',
+          ]}
+        >
+          Notes
+        </a>
+      </nav>
+      <span class="h-3.5 w-px bg-border" aria-hidden="true"></span>
+      <ThemeToggle />
+    </div>
+  </div>
+</header>

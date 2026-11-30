@@ -1,7 +1,8 @@
 ---
 import '../styles/global.css';
-import ThemeToggle from '../components/ThemeToggle.astro';
 import { SITE } from '../config/site';
+import NavBar from '../components/NavBar.astro';
+import Footer from '../components/Footer.astro'
 
 interface Props {
   title?: string;
@@ -21,9 +22,6 @@ const {
 
 const pageTitle = title ? `${title} — ${SITE.name}` : SITE.title;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? SITE.url);
-const emailLink = SITE.links.find((link) => link.href.startsWith('mailto:'));
-const emailAddress = emailLink?.href.replace('mailto:', '');
-const profileLinks = SITE.links.filter((link) => !link.href.startsWith('mailto:'));
 ---
 
 <!doctype html>
@@ -101,48 +99,7 @@ const profileLinks = SITE.links.filter((link) => !link.href.startsWith('mailto:'
       Skip to content
     </a>
     <div class="flex min-h-screen w-full flex-col">
-      <header
-        class="sticky top-0 z-30 w-full border-b border-border bg-header-bg backdrop-blur-sm"
-      >
-        <div
-          class="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-x-5 gap-y-2 px-6 py-2.5 sm:px-10 sm:py-4"
-        >
-          <a
-            href="/"
-            class="inline-flex min-h-11 items-center font-display text-base font-medium tracking-[-0.015em] text-ink transition-colors hover:text-accent sm:min-h-0"
-          >
-            {SITE.name}
-          </a>
-          <div class="flex items-center gap-3 sm:gap-5">
-            <nav aria-label="Primary" class="flex items-center gap-1 text-sm sm:gap-5">
-              <a
-                href="/#projects-heading"
-                class:list={[
-                  'inline-flex min-h-11 items-center px-2 transition-colors hover:text-accent sm:min-h-0 sm:px-0',
-                  Astro.url.pathname.startsWith('/projects')
-                    ? 'font-medium text-accent'
-                    : 'text-ink-muted',
-                ]}
-              >
-                Projects
-              </a>
-              <a
-                href="/#notes-heading"
-                class:list={[
-                  'inline-flex min-h-11 items-center px-2 transition-colors hover:text-accent sm:min-h-0 sm:px-0',
-                  Astro.url.pathname.startsWith('/notes')
-                    ? 'font-medium text-accent'
-                    : 'text-ink-muted',
-                ]}
-              >
-                Notes
-              </a>
-            </nav>
-            <span class="h-3.5 w-px bg-border" aria-hidden="true"></span>
-            <ThemeToggle />
-          </div>
-        </div>
-      </header>
+      <NavBar />
 
       <main
         id="main-content"
@@ -155,118 +112,7 @@ const profileLinks = SITE.links.filter((link) => !link.href.startsWith('mailto:'
         <slot />
       </main>
 
-      <footer
-        id="footer"
-        tabindex="-1"
-        class="w-full scroll-mt-20 border-t border-footer-border bg-footer-bg text-footer-ink transition-colors selection:bg-footer-accent selection:text-footer-bg target:border-footer-accent/70 focus:outline-none"
-      >
-        <div class="mx-auto w-full max-w-5xl px-6 py-10 sm:px-10 sm:py-12">
-          <div
-            class="flex flex-col justify-between gap-8 sm:flex-row sm:items-start"
-          >
-            <div class="min-w-0">
-              <h2 class="font-display text-xl leading-snug font-medium tracking-[-0.02em] text-footer-ink">
-                Get in touch
-              </h2>
-              <p class="mt-1.5 max-w-[42ch] text-sm leading-relaxed text-footer-ink-muted">
-                Reach out about engineering roles and collaborations.
-              </p>
-              <div class="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                {
-                  emailLink && emailAddress && (
-                    <a
-                      href={emailLink.href}
-                      class="inline-flex min-h-11 items-center text-[0.9375rem] font-medium break-all text-footer-ink underline decoration-footer-underline underline-offset-[5px] transition-colors hover:text-footer-accent hover:decoration-footer-accent sm:min-h-9 sm:break-normal"
-                    >
-                      {emailAddress}
-                    </a>
-                  )
-                }
-                <a
-                  href="/cv.pdf"
-                  download="cv_achmadakif_fullstack.pdf"
-                  class="group inline-flex min-h-11 items-center gap-1.5 text-sm text-footer-ink transition-colors hover:text-footer-accent sm:min-h-9"
-                >
-                  <svg
-                    aria-hidden="true"
-                    width="14"
-                    height="14"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.75"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    class="shrink-0 text-footer-accent"
-                  >
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" x2="12" y1="15" y2="3" />
-                  </svg>
-                  <span class="underline decoration-footer-underline underline-offset-[5px] transition-colors group-hover:decoration-footer-accent">
-                    Download CV
-                  </span>
-                </a>
-              </div>
-            </div>
-            <nav
-              aria-label="Profiles"
-              class="flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:pt-0.5"
-            >
-              {
-                profileLinks.map((link) => {
-                  const isExternal = link.href.startsWith('http');
-
-                  return (
-                    <a
-                      href={link.href}
-                      target={isExternal ? '_blank' : undefined}
-                      rel={isExternal ? 'noopener noreferrer' : undefined}
-                      class="group inline-flex min-h-11 items-center gap-1 text-footer-ink transition-colors hover:text-footer-accent sm:min-h-9"
-                    >
-                      <span class="underline decoration-footer-underline underline-offset-[5px] transition-colors group-hover:decoration-footer-accent">
-                        {link.label}
-                      </span>
-                      {isExternal && (
-                        <>
-                          <svg
-                            aria-hidden="true"
-                            width="13"
-                            height="13"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            stroke="currentColor"
-                            stroke-width="1.75"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            class="shrink-0 text-footer-accent"
-                          >
-                            <path d="M7 17 17 7" />
-                            <path d="M7 7h10v10" />
-                          </svg>
-                          <span class="sr-only"> (opens in a new tab)</span>
-                        </>
-                      )}
-                    </a>
-                  );
-                })
-              }
-            </nav>
-          </div>
-          <div
-            class="mt-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-footer-border pt-5 text-xs text-footer-ink-muted"
-          >
-            <p>&copy; {new Date().getFullYear()} {SITE.name}</p>
-            <a
-              href="/rss.xml"
-              class="-mx-1.5 inline-flex min-h-11 items-center px-1.5 text-footer-ink-muted underline decoration-footer-underline underline-offset-[5px] transition-colors hover:text-footer-accent hover:decoration-footer-accent sm:mx-0 sm:min-h-9 sm:px-0"
-            >
-              <span>RSS</span>
-              <span class="sr-only"> (XML feed)</span>
-            </a>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   </body>
 </html>

@@ -1,0 +1,59 @@
+---
+import {getNotes, getProjects, formatIsoDate} from '../lib/content'
+
+const [projects, notes] = await Promise.all([getProjects(), getNotes()]);
+const projectById = new Map(projects.map((project) => [project.id, project]));
+---
+<section aria-labelledby="notes-heading">
+  <h2
+    id="notes-heading"
+    class="mb-6 scroll-mt-24 font-display text-[1.75rem] leading-tight font-medium tracking-[-0.02em] text-ink"
+  >
+    Notes
+  </h2>
+  <ul class="flex flex-col border-t border-border">
+    {
+      notes.map((note) => {
+        const linkedProject = note.data.project
+          ? projectById.get(note.data.project.id)
+          : undefined;
+
+        return (
+          <li class="flex flex-col gap-2 border-b border-border py-6 sm:flex-row sm:items-baseline sm:gap-8">
+            <time
+              datetime={note.data.publishedAt.toISOString()}
+              class="shrink-0 font-mono text-xs tabular-nums tracking-[0.01em] text-ink-subtle sm:w-28"
+            >
+              {formatIsoDate(note.data.publishedAt)}
+            </time>
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-x-2.5 gap-y-1.5">
+                <a
+                  href={`/notes/${note.id}`}
+                  class="wrap-break-word text-[1.0625rem] leading-snug font-medium tracking-[-0.01em] text-ink underline-offset-4 transition-colors hover:text-accent hover:underline"
+                >
+                  {note.data.title}
+                </a>
+                {linkedProject && (
+                  <span class="rounded border border-border bg-surface/60 px-1.5 py-0.5 font-mono text-[11px] text-ink-muted">
+                    {linkedProject.data.title}
+                  </span>
+                )}
+                {note.data.draft && (
+                  <span class="rounded border border-accent/40 bg-accent-soft px-1.5 py-0.5 font-mono text-[10px] tracking-[0.04em] text-accent uppercase">
+                    draft
+                  </span>
+                )}
+              </div>
+              {note.data.summary && (
+                <p class="mt-1.5 line-clamp-2 max-w-[65ch] text-sm leading-relaxed text-ink-muted">
+                  {note.data.summary}
+                </p>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>

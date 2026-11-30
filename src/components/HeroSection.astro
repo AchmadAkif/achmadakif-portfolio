@@ -1,0 +1,67 @@
+---
+import { SITE } from '../config/site';
+---
+<section
+  class="mb-14 border-b border-border pt-12 pb-12 sm:pt-16 sm:pb-14"
+>
+  <div class="flex flex-col items-start text-left">
+    <h1
+      class="hero-reveal font-display text-[clamp(2.75rem,5.5vw,4.5rem)] leading-[1.04] font-normal tracking-[-0.03em] text-ink"
+    >
+      {SITE.name}
+    </h1>
+    <p
+      style="animation-delay: 35ms"
+      class="hero-reveal mt-5 max-w-[52ch] text-[clamp(1.0625rem,1.5vw,1.25rem)] leading-[1.6] font-normal text-ink-muted dark:leading-[1.65]"
+    >
+      {SITE.bio}
+    </p>
+    <div
+      style="animation-delay: 70ms"
+      class="hero-reveal mt-6 flex flex-wrap items-center gap-3 sm:mt-8"
+    >
+      <a
+        href="/cv.pdf"
+        download="cv_achmadakif_fullstack.pdf"
+        class="inline-flex min-h-11 items-center gap-2 rounded-md bg-ink px-4 py-2 text-[0.9375rem] font-medium text-canvas transition-colors hover:bg-accent-hover dark:hover:bg-accent dark:hover:text-accent-ink"
+      >
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" x2="12" y1="15" y2="3" />
+        </svg>
+        <span>Download CV</span>
+      </a>
+      <a
+        href="#footer"
+        class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border-strong bg-transparent px-4 py-2 text-[0.9375rem] font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+      >
+        <span>Get in touch</span>
+        <svg
+          aria-hidden="true"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <line x1="12" x2="12" y1="5" y2="19" />
+          <polyline points="19 12 12 19 5 12" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
